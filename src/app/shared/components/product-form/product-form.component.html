@@ -1,0 +1,31 @@
+<div class="col-md-6 offset-md-3">
+    <h3 class="text-center p-3 bg-primary">{{isInEditMode ? 'Update Post' : 'Add Post'}}</h3>
+    <form #ProductForm="ngForm" (ngSubmit)="onProductsubmit()">
+        <div class="mb-3">
+            <label for="title">Product Title</label>
+            <input type="text" ngModel #title="ngModel" name="title" required class="form-control">
+        </div>
+         <div class="mb-3">
+            <label for="price">Price</label>
+            <input type="text" ngModel #price="ngModel" name="price" required class="form-control">
+        </div>
+          <div class="mb-3">
+            <label for="description">Description</label>
+            <textarea  rows="3" ngModel #description="ngModel" name="description" required class="form-control"></textarea>
+        </div>
+         <div class="mb-3">
+            <label for="category">Category</label>
+            <input type="text" ngModel #category="ngModel" name="category" required class="form-control">
+        </div>
+          <div class="mb-3">
+            <label for="image">Image URL</label>
+            <input type="url" ngModel #image="ngModel" name="image" required class="form-control">
+        </div>
+        <div class="d-flex justify-content-between">
+            <button  *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100">Add Product</button>
+            <button (click)="onUpdate()" *ngIf="isInEditMode" mat-raised-button color="primary" class="w-100">Update Product</button>
+        </div>
+
+
+    </form>
+</div>
